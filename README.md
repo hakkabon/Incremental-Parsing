@@ -3,6 +3,10 @@
 Shared foundations for incremental parsers and robust syntax-error recovery in
 Swift.
 
+**Building a language kit? Start with the [language-kit authoring roadmap](Docs/LanguageKitAuthoringGuide.md).**
+It gives a bounded evaluation, capability variants for different languages,
+maintenance gates and a contribution checklist, using Pascal as the worked trial.
+
 This package sits below parser implementations. It has no dependencies and no
 knowledge of a particular grammar, lexer, syntax tree, parser algorithm, editor,
 or UI toolkit. In particular, parser packages must never depend on ModEdit.
