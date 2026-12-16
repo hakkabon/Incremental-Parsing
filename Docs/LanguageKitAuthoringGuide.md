@@ -41,7 +41,7 @@ Use this construction sequence for the first compact profile:
    incremental session, with Parser's shared diagnostics/recovery/source mapping.
 4. Project declarations, scopes and the chosen type/member relation from
    grammar-owned syntax into `ToolingSemanticIndex`. For a new kit, make those
-   structural boundaries explicit from the beginning. Pascal's Step 2 candidate
+   structural boundaries explicit from the beginning. Pascal
    uses named grammar roles and native completed fragments for unfinished code.
 5. Implement the provider/session boundary with real document URIs. Expose only
    supported services, keeping editor tokens, semantic tokens and diagnostics on
@@ -207,3 +207,19 @@ result together and make a decision:
 Full standard conformance, broad type checking, compilation and execution follow
 this decision. They should not be needed to determine whether the language-kit
 foundation is practical to maintain.
+
+## Closing a bounded trial
+
+Pascal's [current verdict](../../Pascal-LanguageKit/Docs/ArchitectureVerdict.md)
+and [author guide](../../Pascal-LanguageKit/Docs/Authoring.md) are worked evidence,
+with historical increments kept separately. A finite campaign should mutate
+real accepted programs, compare edited/fresh diagnostics, tokens, binding targets
+and query results, restore the originals, and record recovery work separately
+from timings. Preserve reviewed malformed examples as permanent regressions.
+
+An architectural pass can coexist with a product limitation. Pascal's remaining
+large malformed-input latency is one example: a candidate-count budget does not
+establish a response-time bound. State the supported profile, publication status,
+independent versus collaborative authoring evidence, and the next measured risk.
+Do not make full language conformance or a compiler a moving requirement for
+closing an otherwise bounded architecture trial.
