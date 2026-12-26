@@ -25,6 +25,12 @@ public struct SourceSnapshot: Sendable, Hashable, Codable {
         self.revision = revision
     }
 
+    /// Compares revision and exact source bytes for reusing offsets or edit state.
+    /// Swift string equality can treat different Unicode encodings as equal.
+    public func isByteExactMatch(to other: SourceSnapshot) -> Bool {
+        revision == other.revision && text.utf8.elementsEqual(other.text.utf8)
+    }
+
     public var utf16Count: Int { text.utf16.count }
 }
 
