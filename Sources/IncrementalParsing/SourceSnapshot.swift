@@ -148,17 +148,11 @@ public struct SourceEditBatch: Sendable, Hashable, Codable {
                 throw SourceEditError.rangeOutOfBounds(
                     range: replacement.range, sourceLength: length)
             }
-            let utf16 = text.utf16
-            let lowerUTF16 = utf16.index(
-                utf16.startIndex, offsetBy: replacement.range.lowerBound)
-            let upperUTF16 = utf16.index(
-                utf16.startIndex, offsetBy: replacement.range.upperBound)
-            guard let lower = String.Index(lowerUTF16, within: text),
-                  let upper = String.Index(upperUTF16, within: text) else {
+            guard let range = replacement.range.stringRange(in: text) else {
                 throw SourceEditError.rangeSplitsSurrogatePair(
                     range: replacement.range)
             }
-            text.replaceSubrange(lower..<upper, with: replacement.replacement)
+            text.replaceSubrange(range, with: replacement.replacement)
             maps.append(OffsetMap(
                 replacedRange: replacement.range,
                 replacementLength: replacement.replacementUTF16Count))
